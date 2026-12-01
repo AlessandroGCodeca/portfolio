@@ -220,6 +220,7 @@ dialog {
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
     max-width: 500px;
     width: 90%;
+    margin: auto; /* the global "* { margin: 0 }" reset would pin it to the top-left corner */
     background: var(--card-bg);
     color: var(--text-color);
 }
@@ -454,6 +455,11 @@ body {
     line-height: 1.6;
     background-color: var(--bg-color);
     scroll-behavior: smooth;
+}
+
+/* Keep anchor targets clear of the sticky navigation bar */
+html {
+    scroll-padding-top: 80px;
 }
 
 a {
@@ -1220,10 +1226,6 @@ textarea:focus {
     position: relative;
 }
 
-.lang-dropdown {
-    position: relative;
-}
-
 .lang-toggle {
     background: transparent;
     border: 1px solid var(--border-color);
@@ -1242,55 +1244,6 @@ textarea:focus {
 .lang-toggle:hover {
     border-color: var(--accent-color);
     background: rgba(59, 130, 246, 0.05);
-}
-
-.lang-menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    margin-top: 8px;
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: var(--shadow-lg);
-    width: 180px;
-    padding: 8px;
-    display: none;
-    /* Toggled via JS */
-    flex-direction: column;
-    gap: 2px;
-    z-index: 1100;
-}
-
-.lang-menu.show {
-    display: flex;
-    animation: fadeIn 0.2s ease-out;
-}
-
-.lang-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    color: var(--text-color);
-    transition: background 0.2s;
-}
-
-.lang-option:hover {
-    background: var(--bg-color);
-    color: var(--primary-color);
-}
-
-.flag {
-    font-size: 1.2rem;
-}
-
-.arrow {
-    font-size: 0.7rem;
-    color: var(--text-light);
 }
 
 /* Toast Notification */
@@ -1942,11 +1895,6 @@ header h1::after {
         font-size: 0.8rem;
         margin-bottom: 20px;
     }
-
-    /* Language switcher wrapping */
-    .language-switcher {
-        flex-wrap: wrap;
-    }
 }
 
 /* Small phones */
@@ -2006,12 +1954,6 @@ header h1::after {
 
     .sidebar-item {
         padding: 10px 0;
-    }
-
-    /* Smaller language toggle */
-    .lang-toggle {
-        padding: 5px 10px;
-        font-size: 0.85rem;
     }
 
     /* Modal adjustments */

@@ -30,7 +30,7 @@ function updateThemeIcon(theme) {
 
 // Advanced Typing Animation Logic
 const roles = [
-    "Business Administration Student",
+    "Business Administration Student · VŠE Prague",
     "Finance Enthusiast",
     "AI Enthusiast",
     "Lifelong Learner",
@@ -146,45 +146,17 @@ function switchLanguage(lang) {
         isDeleting = true;
     }
 
-    // Update UI text
-    const elements = {
-        'profile': t.profile,
-        'workExperience': t.workExperience,
-        'education': t.education,
-        'languages': t.languages,
-        'skills': t.skills,
-        'certifications': t.certifications,
-        'sendMessage': t.sendMessage,
-        'navProfile': t.navProfile,
-        'navExperience': t.navExperience,
-        'navEducation': t.navEducation,
-        'navProjects': t.navProjects,
-        'navCertifications': t.navCertifications,
-        'contact': t.contact,
-        'projectsTitle': t.projectsTitle,
-        'p1Title': t.p1Title,
-        'p1Desc': t.p1Desc,
-        'p2Title': t.p2Title,
-        'p2Desc': t.p2Desc,
-        'p3Title': t.p3Title,
-        'p3Desc': t.p3Desc,
-        'p4Title': t.p4Title,
-        'p4Desc': t.p4Desc,
-        'p5Title': t.p5Title,
-        'p5Desc': t.p5Desc,
-        'p6Title': t.p6Title,
-        'p6Desc': t.p6Desc,
-        'p8Title': t.p8Title,
-        'p8Desc': t.p8Desc,
-        'viewCodeBtn': t.viewCodeBtn
-    };
-
-    for (let key in elements) {
-        const el = document.querySelector(`[data-translate="${key}"]`);
-        if (el) el.textContent = elements[key];
-    }
+    // Update UI text (every element sharing a key, e.g. all "View Code" buttons)
+    document.querySelectorAll('[data-translate]').forEach(el => {
+        const value = t[el.dataset.translate];
+        if (typeof value === 'string') el.textContent = value;
+    });
 
     document.querySelector('.bio').textContent = t.profileText;
+
+    // Serve the Czech CV for Czech, the English CV otherwise
+    const cvBtn = document.getElementById('downloadCvBtn');
+    if (cvBtn) cvBtn.setAttribute('href', t.cvFile || translations.en.cvFile);
 
     // Save preference
     localStorage.setItem('preferredLanguage', lang);

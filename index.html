@@ -10,14 +10,14 @@
          These meta tags provide defense-in-depth security for static sites.
          ==================================================================== -->
     <!-- Content Security Policy: Restricts resource loading to prevent XSS -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; 
-                   script-src 'self'; 
-                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
-                   font-src 'self' https://fonts.gstatic.com; 
-                   img-src 'self' data: https:; 
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+                   script-src 'self';
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                   font-src 'self' https://fonts.gstatic.com;
+                   img-src 'self' data: https:;
                    connect-src 'self' https://formspree.io;
-                   form-action 'self' https://formspree.io; 
-                   frame-ancestors 'none'; 
+                   form-action 'self' https://formspree.io;
+                   frame-ancestors 'none';
                    base-uri 'self';">
     <!-- Prevent MIME-type sniffing attacks -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -27,7 +27,7 @@
     <meta name="description"
         content="Portfolio of Alessandro Giovanni Codecà - Business Administration Student & Finance Professional based in Prague.">
     <title>Alessandro Giovanni Codecà - Portfolio</title>
-    <meta name="theme-color" content="#F8FAFC">
+    <meta name="theme-color" content="#FFFFFF">
 
     <!-- Social Media Meta Tags -->
     <meta property="og:title" content="Alessandro Giovanni Codecà - Portfolio">
@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
@@ -71,866 +71,468 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Sticky Navigation -->
-    <nav class="sticky-nav print-hidden" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <button class="hamburger" aria-label="Toggle mobile menu" aria-expanded="false" id="mobileMenuBtn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="#top" class="nav-name">Alessandro Codecà</a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#about" class="nav-link" data-translate="navProfile"
-                        aria-label="Navigate to Profile section">Profile</a></li>
-                <li><a href="#experience" class="nav-link" data-translate="navExperience"
-                        aria-label="Navigate to Experience section">Experience</a></li>
-                <li><a href="#education" class="nav-link" data-translate="navEducation"
-                        aria-label="Navigate to Education section">Education</a></li>
-                <li><a href="#volunteering" class="nav-link" data-translate="navVolunteering"
-                        aria-label="Navigate to Volunteering section">Volunteering</a></li>
-                <li><a href="#projects" class="nav-link" data-translate="navProjects"
-                        aria-label="Navigate to Projects section">Projects</a></li>
-                <li><a href="#skills" class="nav-link" data-translate="skills"
-                        aria-label="Navigate to Skills section">Skills</a></li>
-                <li><a href="#certifications" class="nav-link" data-translate="navCertifications"
-                        aria-label="Navigate to Certifications section">Certifications</a></li>
-                <li><a href="#contact" class="nav-link" data-translate="contact"
-                        aria-label="Navigate to Contact section">Contact</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#volunteering" class="nav-link">Volunteering</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"
+                    title="Dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4.5" />
+                        <path
+                            d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" />
+                    </svg>
+                </button>
+                <button class="icon-btn menu-btn" id="mobileMenuBtn" type="button" aria-label="Menu"
+                    aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </nav>
 
-    <!-- Scroll Progress -->
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
-    </div>
-
-    <header>
-        <div class="aurora-bg">
-            <div class="aurora-blob blob-1"></div>
-            <div class="aurora-blob blob-2"></div>
-            <div class="aurora-blob blob-3"></div>
-        </div>
+    <header class="hero" id="top">
         <div class="container">
-            <!-- No Image -->
-
-            <div class="header-flex">
-                <div>
-                    <p id="greeting" class="greeting">Hello</p>
-                    <h1>Alessandro Giovanni Codecà</h1>
-                    <p class="subtitle">Business Administration Student · VŠE Prague</p>
-                    <div class="cta-border-wrap no-print">
-                        <a href="mailto:alessandro.codeca@outlook.com" class="btn-primary btn-cta">Get in Touch</a>
-                    </div>
-                    <a href="CV_Alessandro_Codeca_EN.pdf" download class="btn-outline btn-cv no-print" id="downloadCvBtn">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 6px;">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg><span data-translate="downloadCV">Download my CV</span>
-                    </a>
-                </div>
-                <div class="header-controls no-print">
-                    <!-- Language Switcher -->
-                    <div class="language-switcher">
-                        <!-- Dark Mode Toggle -->
-                        <button class="lang-toggle theme-toggle-btn" id="themeToggle" title="Toggle Dark Mode"
-                            aria-label="Toggle dark mode">
-                            🌙
-                        </button>
-
-                        <div class="lang-dropdown">
-                            <button class="lang-toggle" id="langToggleBtn">
-                                <span class="flag" id="currentLangFlag">🇬🇧</span>
-                                <span id="currentLangName">English</span>
-                                <span class="arrow">▼</span>
-                            </button>
-                            <div class="lang-menu" id="langMenu">
-                                <div class="lang-option" data-lang="en"><span class="flag">🇬🇧</span>
-                                    English (UK)</div>
-                                <div class="lang-option" data-lang="it"><span class="flag">🇮🇹</span>
-                                    Italian</div>
-                                <div class="lang-option" data-lang="sk"><span class="flag">🇸🇰</span>
-                                    Slovak</div>
-                                <div class="lang-option" data-lang="cs"><span class="flag">🇨🇿</span>
-                                    Czech</div>
-                                <div class="lang-option" data-lang="de"><span class="flag">🇩🇪</span>
-                                    German</div>
-                                <div class="lang-option" data-lang="es"><span class="flag">🇪🇸</span>
-                                    Spanish</div>
-                                <div class="lang-option" data-lang="fr"><span class="flag">🇫🇷</span>
-                                    French</div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+            <h1 class="hero-name">Alessandro Giovanni Codecà</h1>
+            <p class="hero-role">Business Administration Student, VŠE Prague</p>
+            <p class="hero-summary">
+                Focused on finance, AI and strategic thinking — building tools at the intersection of technology
+                and business.
+            </p>
+            <div class="hero-actions">
+                <a href="mailto:alessandro.codeca@outlook.com" class="btn btn-primary">Email me</a>
+                <a href="CV_Alessandro_Codeca_EN.pdf" download class="btn btn-secondary" id="downloadCvBtn">Download
+                    CV</a>
             </div>
-
-            <div class="contact-info">
-                <a href="mailto:alessandro.codeca@outlook.com" class="contact-item">alessandro.codeca@outlook.com</a>
-                <button class="copy-email-btn" id="copyEmailBtn" aria-label="Copy email address">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <span class="copy-tooltip" id="copyTooltip">Copied!</span>
-                </button>
-                <span class="separator">|</span>
-                <a href="tel:+420775441798" class="contact-item">+420 775 441 798</a>
-                <span class="separator">|</span>
-                <div class="contact-item">Prague, Czech Republic</div>
-            </div>
-        </div>
-        <div class="scroll-down" id="scrollDownIndicator">
-            ▼
+            <ul class="hero-meta">
+                <li>Prague, Czech Republic</li>
+                <li><a href="tel:+420775441798">+420 775 441 798</a></li>
+                <li><a href="https://www.linkedin.com/in/alessandro-giovanni-codeca-422094379" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/AlessandroGCodeca" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </li>
+            </ul>
         </div>
     </header>
 
-    <div class="container">
-        <div class="main-grid">
+    <main id="main" class="container">
 
-            <section class="left-column">
+        <section id="experience" class="cv-section">
+            <h2 class="section-heading">Work experience</h2>
 
-                <section id="about">
-                    <h2 class="section-title" data-translate="profile">Profile</h2>
-                    <p class="bio">
-                        Business Administration student at the University of Economics in Prague (VŠE). Focused on
-                        finance, AI and strategic thinking — building tools at the intersection of technology and
-                        business.
+            <article class="entry">
+                <p class="entry-date">Dec 2025 – Present</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Freelance Translator</h3>
+                    <p class="entry-org">ProZ.com · Freelance – Remote</p>
+                    <p>Translate texts between Italian and Slovak, Czech and English for clients.</p>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry-date">Jun 2025 – Sep 2025</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Documentation Officer</h3>
+                    <p class="entry-org">Tatra banka · Internship – Bratislava, Slovakia</p>
+                    <ul class="entry-points">
+                        <li>Validated and processed banking documentation for 80–100 client contracts per day in a
+                            fast-paced back-office environment.</li>
+                        <li>Managed systematic archiving and activation of contracts, maintaining compliance with
+                            internal banking standards.</li>
+                        <li>Streamlined documentation workflows by integrating AI tools, cutting the process from 7 to
+                            4 steps (about 40% fewer manual steps).</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="education" class="cv-section">
+            <h2 class="section-heading">Education</h2>
+
+            <article class="entry">
+                <p class="entry-date">Sep 2025 – Jun 2028<br><span class="entry-date-note">expected</span></p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Bachelor of Business Administration (BBA)</h3>
+                    <p class="entry-org">Prague University of Economics and Business (VŠE), Faculty of Business
+                        Administration</p>
+                    <p><strong>Grade average:</strong> 1.4 (Czech scale, 1.0 = best)</p>
+                    <p><strong>Relevant coursework:</strong> Microeconomics, Accounting, Marketing, Financial
+                        Mathematics</p>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry-date">Sep 2020 – Jun 2025</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">High School Diploma</h3>
+                    <p class="entry-org">Gymnázium na ul. Ladislava Sáru č. 1, Bratislava</p>
+                    <p>4.0 GPA with honours. Student parliament member. Represented the school in various sports.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="volunteering" class="cv-section">
+            <h2 class="section-heading">Volunteering</h2>
+
+            <article class="entry">
+                <p class="entry-date">Jul 2026 – Aug 2026</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Team Attaché</h3>
+                    <p class="entry-org">Slovak Basketball Association – Switzerland U16 Women's &amp; U20 National
+                        Teams</p>
+                    <ul class="entry-points">
+                        <li>Served as Team Attaché for two national teams of 13 players and staff each, covering about
+                            14 matches (5 U16 Women's, about 9 U20) at the FIBA European Championships, Division B, in
+                            Slovakia.</li>
+                        <li>Coordinated the teams and handled logistics across training sessions and game days, so the
+                            players could focus on the court.</li>
+                        <li>Acted as the link between the teams and the organisers, keeping logistics running
+                            smoothly.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry-date">May 2026 – Jun 2026</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Team Guide</h3>
+                    <p class="entry-org">Federazione Italiana Minifootball – EMF EURO 2026</p>
+                    <ul class="entry-points">
+                        <li>Assisted Italy's national team (about 15 players and staff) over one week and 3 matches as
+                            translator and team coordinator.</li>
+                        <li>Liaised with organisers and supported logistics through training sessions and match
+                            days.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="projects" class="cv-section">
+            <h2 class="section-heading">Projects</h2>
+
+            <article class="entry">
+                <p class="entry-date">Finance</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Czech &amp; Slovak Property Deal Screener</h3>
+                    <p>Automated screener for the Czech and Slovak property markets: scrapes thousands of listings
+                        daily, scores them on rental yield and discount to local market price, and checks title deeds
+                        (LV) for liens, executions and insolvency. 148 commits, 231 automated tests.</p>
+                    <p class="entry-tech">Web scraping, real estate, automated testing</p>
+                </div>
+            </article>
+
+            <article class="entry">
+                <p class="entry-date">Finance</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">AnalysisTST</h3>
+                    <p>Advanced cryptocurrency analysis dashboard using DCC-GARCH volatility modelling, wavelet
+                        coherence analysis and algorithmic backtesting, developed independently.</p>
+                    <p class="entry-tech">Python, Streamlit, GARCH, pandas
+                        <a class="entry-link" href="https://github.com/AlessandroGCodeca/AnalysisTST" target="_blank"
+                            rel="noopener noreferrer">View code</a>
                     </p>
-                </section>
+                </div>
+            </article>
 
-                <section id="experience">
-                    <h2 class="section-title" data-translate="workExperience">Work Experience</h2>
+            <article class="entry">
+                <p class="entry-date">Finance</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Smart Portfolio Optimizer</h3>
+                    <p>Full-stack portfolio optimisation platform based on Modern Portfolio Theory: five strategies
+                        (Max Sharpe, Min Volatility, Risk Parity, Equal Weight, Max Return), risk metrics (Sharpe,
+                        Sortino, Max Drawdown, Calmar) and an interactive Plotly dashboard.</p>
+                    <p class="entry-tech">Python, Modern Portfolio Theory, Plotly
+                        <a class="entry-link" href="https://github.com/AlessandroGCodeca/Smart-Portfolio-Optimizer"
+                            target="_blank" rel="noopener noreferrer">View code</a>
+                    </p>
+                </div>
+            </article>
 
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">🌐</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title">Freelance Translator</div>
-                                <span class="date">Dec 2025 - Present</span>
-                            </div>
-                            <span class="company">ProZ.com · Freelance – Remote</span>
-                            <ul class="description">
-                                <li>Translate texts between Italian and Slovak, Czech and English for clients.</li>
-                            </ul>
-                        </div>
-                    </div>
+            <article class="entry">
+                <p class="entry-date">AI</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Jarvis – Personal Assistant</h3>
+                    <p>Voice-first AI personal assistant powered by Claude (Anthropic) with an Iron Man-style HUD:
+                        hands-free voice control of the Mac, wake-word detection, persistent memory (SQLite FTS5) and
+                        multilingual responses.</p>
+                    <p class="entry-tech">Python, FastAPI, Claude API, TypeScript, Three.js
+                        <a class="entry-link" href="https://github.com/AlessandroGCodeca/Jarvis" target="_blank"
+                            rel="noopener noreferrer">View code</a>
+                    </p>
+                </div>
+            </article>
 
-                    <div class="timeline-item">
-                        <div class="timeline-logo">
-                            <img src="images/tatra-logo.jpg" alt="Tatra banka Logo" loading="lazy">
-                        </div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title">Documentation Officer</div>
-                                <span class="date">Jun 2025 - Sep 2025</span>
-                            </div>
-                            <span class="company">Tatra banka · Internship – Bratislava, Slovakia</span>
-                            <ul class="description">
-                                <li>Validated and processed banking documentation for 80–100 client contracts per day
-                                    in a fast-paced back-office environment.</li>
-                                <li>Managed systematic archiving and activation of contracts, maintaining compliance
-                                    with internal banking standards.</li>
-                                <li>Streamlined documentation workflows by integrating AI tools, cutting the process
-                                    from 7 to 4 steps (about 40% fewer manual steps).</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
+            <article class="entry">
+                <p class="entry-date">Finance</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">CEE Startup Screener</h3>
+                    <p>Deal-sourcing screener for CEE startups built on Slovak and Czech company registries, developed
+                        as a portfolio project for VC and PE.</p>
+                    <p class="entry-tech">Deal sourcing, company registries, VC / PE</p>
+                </div>
+            </article>
 
-                <section id="education">
-                    <h2 class="section-title" data-translate="education">Education</h2>
+            <article class="entry">
+                <p class="entry-date">Finance</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">MarketPulse</h3>
+                    <p>Interactive financial analytics dashboard for real-time market data visualisation, built with
+                        JavaScript, Chart.js and REST APIs.</p>
+                    <p class="entry-tech">JavaScript, Chart.js, REST API
+                        <a class="entry-link" href="https://github.com/AlessandroGCodeca/MarketPulse" target="_blank"
+                            rel="noopener noreferrer">View code</a>
+                    </p>
+                </div>
+            </article>
 
-                    <div class="timeline-item">
-                        <div class="timeline-logo">
-                            <img src="images/vse-logo.jpg" alt="VŠE Logo" loading="lazy">
-                        </div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title">Bachelor of Business Administration (BBA)</div>
-                                <span class="date">Sep 2025 - Jun 2028 (expected)</span>
-                            </div>
-                            <span class="company">Prague University of Economics and Business (VŠE), Faculty of
-                                Business Administration</span>
-                            <ul class="description">
-                                <li>Grade average: 1.4 (Czech scale, 1.0 = best)</li>
-                            </ul>
-                            <button id="showCourseworkBtn" class="coursework-btn magnetic">View Key Coursework</button>
-                        </div>
-                    </div>
+            <article class="entry">
+                <p class="entry-date">AI</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">CulinAI</h3>
+                    <p>AI-powered culinary assistant for recipe generation and meal planning, integrating LLM APIs
+                        with a TypeScript frontend.</p>
+                    <p class="entry-tech">TypeScript, LLM APIs
+                        <a class="entry-link" href="https://github.com/AlessandroGCodeca/CulinAI" target="_blank"
+                            rel="noopener noreferrer">View code</a>
+                    </p>
+                </div>
+            </article>
 
-                    <div class="timeline-item">
-                        <div class="timeline-logo">
-                            <img src="images/gls-logo.jpg" alt="GLS Logo" loading="lazy">
-                        </div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title">High School Diploma</div>
-                                <span class="date">Sep 2020 - Jun 2025</span>
-                            </div>
-                            <span class="company">Gymnázium na ul. Ladislava Sáru č. 1, Bratislava</span>
-                            <ul class="description">
-                                <li>4.0 GPA with honours</li>
-                                <li>Student parliament member</li>
-                                <li>Represented school in various sports</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="volunteering">
-                    <h2 class="section-title" data-translate="volunteering">Volunteering</h2>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">🏀</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title">Team Attaché</div>
-                                <span class="date">Jul 2026 - Aug 2026</span>
-                            </div>
-                            <span class="company">Slovak Basketball Association – Switzerland U16 Women's &amp; U20
-                                National Teams</span>
-                            <ul class="description">
-                                <li>Served as Team Attaché for two national teams of 13 players and staff each,
-                                    covering about 14 matches (5 U16 Women's, about 9 U20) at the FIBA European
-                                    Championships, Division B, in Slovakia.</li>
-                                <li>Coordinated the teams and handled logistics across training sessions and game
-                                    days, so the players could focus on the court.</li>
-                                <li>Acted as the link between the teams and the organisers, keeping logistics running
-                                    smoothly.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">⚽</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title">Team Guide</div>
-                                <span class="date">May 2026 - Jun 2026</span>
-                            </div>
-                            <span class="company">Federazione Italiana Minifootball – EMF EURO 2026</span>
-                            <ul class="description">
-                                <li>Assisted Italy's national team (about 15 players and staff) over one week and 3
-                                    matches as translator and team coordinator.</li>
-                                <li>Liaised with organisers and supported logistics through training sessions and
-                                    match days.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="projects">
-                    <h2 class="section-title" data-translate="projectsTitle">Projects</h2>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">🏠</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p9Title">Czech &amp; Slovak Property Deal Screener</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p9Desc">Automated screener for the Czech and Slovak property
-                                    markets: scrapes thousands of listings daily, scores them on rental yield and
-                                    discount to local market price, and checks title deeds (LV) for liens, executions
-                                    and insolvency. 148 commits, 231 automated tests.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Web Scraping</span>
-                                <span class="tech-tag">Real Estate</span>
-                                <span class="tech-tag">Automated Testing</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">📊</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p5Title">AnalysisTST</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p5Desc">Advanced cryptocurrency analysis dashboard using DCC-GARCH
-                                    volatility modelling, wavelet coherence analysis and algorithmic backtesting,
-                                    developed independently.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Streamlit</span>
-                                <span class="tech-tag">GARCH</span>
-                                <span class="tech-tag">pandas</span>
-                            </div>
-                            <a href="https://github.com/AlessandroGCodeca/AnalysisTST" target="_blank" rel="noopener noreferrer" class="btn-outline"
-                                style="padding: 6px 12px; font-size: 0.85rem; margin-top: 10px; display: inline-block;"
-                                data-translate="viewCodeBtn">View Code</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">📈</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p10Title">Smart Portfolio Optimizer</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p10Desc">Full-stack portfolio optimisation platform based on Modern
-                                    Portfolio Theory: five strategies (Max Sharpe, Min Volatility, Risk Parity, Equal
-                                    Weight, Max Return), risk metrics (Sharpe, Sortino, Max Drawdown, Calmar) and an
-                                    interactive Plotly dashboard.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Modern Portfolio Theory</span>
-                                <span class="tech-tag">Plotly</span>
-                            </div>
-                            <a href="https://github.com/AlessandroGCodeca/Smart-Portfolio-Optimizer" target="_blank" rel="noopener noreferrer" class="btn-outline"
-                                style="padding: 6px 12px; font-size: 0.85rem; margin-top: 10px; display: inline-block;"
-                                data-translate="viewCodeBtn">View Code</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">🤖</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p8Title">Jarvis – Personal Assistant</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p8Desc">Voice-first AI personal assistant powered by Claude
-                                    (Anthropic) with an Iron Man-style HUD: hands-free voice control of the Mac,
-                                    wake-word detection, persistent memory (SQLite FTS5) and multilingual
-                                    responses.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">FastAPI</span>
-                                <span class="tech-tag">Claude API</span>
-                                <span class="tech-tag">TypeScript</span>
-                                <span class="tech-tag">Three.js</span>
-                            </div>
-                            <a href="https://github.com/AlessandroGCodeca/Jarvis" target="_blank" rel="noopener noreferrer" class="btn-outline"
-                                style="padding: 6px 12px; font-size: 0.85rem; margin-top: 10px; display: inline-block;"
-                                data-translate="viewCodeBtn">View Code</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">🚀</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p11Title">CEE Startup Screener</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p11Desc">Deal-sourcing screener for CEE startups built on Slovak
-                                    and Czech company registries, developed as a portfolio project for VC and PE.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Deal Sourcing</span>
-                                <span class="tech-tag">Company Registries</span>
-                                <span class="tech-tag">VC / PE</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">💹</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p2Title">MarketPulse</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p2Desc">Interactive financial analytics dashboard for real-time
-                                    market data visualisation, built with JavaScript, Chart.js and REST APIs.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">JavaScript</span>
-                                <span class="tech-tag">Chart.js</span>
-                                <span class="tech-tag">REST API</span>
-                            </div>
-                            <a href="https://github.com/AlessandroGCodeca/MarketPulse" target="_blank" rel="noopener noreferrer" class="btn-outline"
-                                style="padding: 6px 12px; font-size: 0.85rem; margin-top: 10px; display: inline-block;"
-                                data-translate="viewCodeBtn">View Code</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">🍳</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p1Title">CulinAI</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p1Desc">AI-powered culinary assistant for recipe generation and
-                                    meal planning, integrating LLM APIs with a TypeScript frontend.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">TypeScript</span>
-                                <span class="tech-tag">LLM APIs</span>
-                            </div>
-                            <a href="https://github.com/AlessandroGCodeca/CulinAI" target="_blank" rel="noopener noreferrer" class="btn-outline"
-                                style="padding: 6px 12px; font-size: 0.85rem; margin-top: 10px; display: inline-block;"
-                                data-translate="viewCodeBtn">View Code</a>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-logo"><span style="font-size: 24px;">🧬</span></div>
-                        <div class="timeline-content">
-                            <div class="timeline-header">
-                                <div class="job-title" data-translate="p4Title">Human Genome Viewer</div>
-                            </div>
-                            <ul class="description">
-                                <li data-translate="p4Desc">Interactive bioinformatics application featuring 3D protein
-                                    structure visualisation and mutation simulation, built with Python, Streamlit and
-                                    Biopython.</li>
-                            </ul>
-                            <div class="tech-tags">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Streamlit</span>
-                                <span class="tech-tag">Biopython</span>
-                            </div>
-                            <a href="https://github.com/AlessandroGCodeca/human_genome_viewer" target="_blank" rel="noopener noreferrer" class="btn-outline"
-                                style="padding: 6px 12px; font-size: 0.85rem; margin-top: 10px; display: inline-block;"
-                                data-translate="viewCodeBtn">View Code</a>
-                        </div>
-                    </div>
-                </section>
-        </div>
+            <article class="entry">
+                <p class="entry-date">Data</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Human Genome Viewer</h3>
+                    <p>Interactive bioinformatics application featuring 3D protein structure visualisation and
+                        mutation simulation, built with Python, Streamlit and Biopython.</p>
+                    <p class="entry-tech">Python, Streamlit, Biopython
+                        <a class="entry-link" href="https://github.com/AlessandroGCodeca/human_genome_viewer"
+                            target="_blank" rel="noopener noreferrer">View code</a>
+                    </p>
+                </div>
+            </article>
         </section>
 
+        <section id="skills" class="cv-section">
+            <h2 class="section-heading">Skills</h2>
 
+            <div class="entry">
+                <h3 class="entry-date">Business &amp; finance</h3>
+                <ul class="chips">
+                    <li>Financial Analysis</li>
+                    <li>Financial Markets</li>
+                    <li>Accounting</li>
+                    <li>Project Management</li>
+                    <li>Documentation Control</li>
+                    <li>Document Management</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <h3 class="entry-date">Data &amp; finance</h3>
+                <ul class="chips">
+                    <li>Python</li>
+                    <li>pandas</li>
+                    <li>scipy</li>
+                    <li>GARCH</li>
+                    <li>Streamlit</li>
+                    <li>Plotly</li>
+                    <li>Web Scraping</li>
+                    <li>Financial Modelling</li>
+                    <li>DCF Modelling</li>
+                    <li>M&amp;A Analysis</li>
+                    <li>Portfolio Analytics</li>
+                    <li>Data Visualisation</li>
+                    <li>SQLite</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <h3 class="entry-date">AI &amp; APIs</h3>
+                <ul class="chips">
+                    <li>Claude API</li>
+                    <li>MCP</li>
+                    <li>AI Agents</li>
+                    <li>Generative AI</li>
+                    <li>Prompt Engineering</li>
+                    <li>FastAPI</li>
+                    <li>ElevenLabs TTS</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <h3 class="entry-date">Tools</h3>
+                <ul class="chips">
+                    <li>TypeScript</li>
+                    <li>Git</li>
+                    <li>Excel</li>
+                    <li>Microsoft Office</li>
+                    <li>REST API</li>
+                    <li>VS Code</li>
+                    <li>GitHub Actions</li>
+                    <li>Postman</li>
+                    <li>Docker</li>
+                    <li>WebSocket</li>
+                    <li>AppleScript</li>
+                </ul>
+            </div>
+
+            <div class="entry">
+                <h3 class="entry-date">Languages</h3>
+                <ul class="languages">
+                    <li>Italian <span>C2, native</span></li>
+                    <li>Slovak <span>C2, native</span></li>
+                    <li>English <span>C1</span></li>
+                    <li>Czech <span>C1</span></li>
+                    <li>German <span>B1</span></li>
+                </ul>
+            </div>
         </section>
 
-        <aside class="right-column">
+        <section id="certifications" class="cv-section">
+            <h2 class="section-heading">Certifications</h2>
 
-            <div class="sidebar-section">
-                <h2 class="section-title" data-translate="languages">Languages</h2>
-                <div class="lang-list">
-                    <!-- Italian -->
-                    <div class="sidebar-item">
-                        <div class="lang-header">
-                            <span class="lang-name">🇮🇹 Italian</span>
-                            <span class="lang-level">Native (C2)</span>
-                        </div>
-                        <div class="progress-bg">
-                            <div class="progress-fill" style="width: 100%;"></div>
-                        </div>
-                    </div>
-                    <!-- Slovak -->
-                    <div class="sidebar-item">
-                        <div class="lang-header">
-                            <span class="lang-name">🇸🇰 Slovak</span>
-                            <span class="lang-level">Native (C2)</span>
-                        </div>
-                        <div class="progress-bg">
-                            <div class="progress-fill" style="width: 100%;"></div>
-                        </div>
-                    </div>
-                    <!-- English -->
-                    <div class="sidebar-item">
-                        <div class="lang-header">
-                            <span class="lang-name">🇬🇧 English</span>
-                            <span class="lang-level">Advanced (C1)</span>
-                        </div>
-                        <div class="progress-bg">
-                            <div class="progress-fill" style="width: 85%;"></div>
-                        </div>
-                    </div>
-                    <!-- Czech -->
-                    <div class="sidebar-item">
-                        <div class="lang-header">
-                            <span class="lang-name">🇨🇿 Czech</span>
-                            <span class="lang-level">Advanced (C1)</span>
-                        </div>
-                        <div class="progress-bg">
-                            <div class="progress-fill" style="width: 80%;"></div>
-                        </div>
-                    </div>
-                    <!-- German -->
-                    <div class="sidebar-item">
-                        <div class="lang-header">
-                            <span class="lang-name">🇩🇪 German</span>
-                            <span class="lang-level">Intermediate (B1)</span>
-                        </div>
-                        <div class="progress-bg">
-                            <div class="progress-fill" style="width: 40%;"></div>
-                        </div>
-                    </div>
+            <article class="entry">
+                <p class="entry-date">May 2026</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">JPMorganChase – Investment Banking Job Simulation</h3>
+                    <p class="entry-org">JPMorganChase, via Forage</p>
+                    <p class="entry-tech">Credential ID kTdok7QEbEXBJEDh7</p>
                 </div>
-            </div>
+            </article>
 
-            <div class="sidebar-section" id="skills">
-                <h2 class="section-title" data-translate="skills">Skills</h2>
-                <div class="skills-container">
-
-                    <div class="skill-category">
-                        <div class="skill-category-title">Business &amp; Finance</div>
-                        <div class="skill-item">Financial Analysis</div>
-                        <div class="skill-item">Financial Markets</div>
-                        <div class="skill-item">Accounting</div>
-                        <div class="skill-item">Project Management</div>
-                        <div class="skill-item">Documentation Control</div>
-                        <div class="skill-item">Document Management</div>
-                    </div>
-
-                    <div class="skill-category">
-                        <div class="skill-category-title">Data &amp; Finance</div>
-                        <div class="skill-item">Python</div>
-                        <div class="skill-item">pandas</div>
-                        <div class="skill-item">scipy</div>
-                        <div class="skill-item">GARCH</div>
-                        <div class="skill-item">Streamlit</div>
-                        <div class="skill-item">Plotly</div>
-                        <div class="skill-item">Web Scraping</div>
-                        <div class="skill-item">Financial Modelling</div>
-                        <div class="skill-item">DCF Modelling</div>
-                        <div class="skill-item">M&amp;A Analysis</div>
-                        <div class="skill-item">Portfolio Analytics</div>
-                        <div class="skill-item">Data Visualisation</div>
-                        <div class="skill-item">SQLite</div>
-                    </div>
-
-                    <div class="skill-category">
-                        <div class="skill-category-title">AI &amp; API</div>
-                        <div class="skill-item">Claude API</div>
-                        <div class="skill-item">MCP</div>
-                        <div class="skill-item">AI Agents</div>
-                        <div class="skill-item">Generative AI</div>
-                        <div class="skill-item">Prompt Engineering</div>
-                        <div class="skill-item">FastAPI</div>
-                        <div class="skill-item">ElevenLabs TTS</div>
-                    </div>
-
-                    <div class="skill-category">
-                        <div class="skill-category-title">Tools</div>
-                        <div class="skill-item">TypeScript</div>
-                        <div class="skill-item">Git</div>
-                        <div class="skill-item">Excel</div>
-                        <div class="skill-item">Microsoft Office</div>
-                        <div class="skill-item">REST API</div>
-                        <div class="skill-item">VS Code</div>
-                        <div class="skill-item">GitHub Actions</div>
-                        <div class="skill-item">Postman</div>
-                        <div class="skill-item">Docker</div>
-                        <div class="skill-item">WebSocket</div>
-                        <div class="skill-item">AppleScript</div>
-                    </div>
-
+            <article class="entry">
+                <p class="entry-date">Apr 2026</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Anthropic courses</h3>
+                    <p class="entry-org">Anthropic</p>
+                    <p>Claude Code in Action, AI Fluency: Framework &amp; Foundations, Building with the Claude API,
+                        Model Context Protocol (introduction and advanced topics), Agent Skills, Subagents</p>
                 </div>
-            </div>
+            </article>
 
-            <div class="sidebar-section" id="certifications">
-                <h2 class="section-title" data-translate="certifications">Certifications</h2>
-
-                <div class="certs-container">
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">JPM</div>
-                        <div class="cert-info">
-                            <h4>JPMorganChase - Investment Banking Job Simulation</h4>
-                            <span class="issuer">JPMorganChase · via Forage</span>
-                            <span class="date">Issued May 2026</span>
-                            <span class="date" style="display: block;">Credential ID kTdok7QEbEXBJEDh7</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">M&amp;A Knowledge</span>
-                        <span class="cert-skill">M&amp;A Analysis</span>
-                        <span class="cert-skill">Financial Modeling</span>
-                        <span class="cert-skill">DCF Modeling</span>
-                        <span class="cert-skill">Change Management</span>
-                    </div>
+            <article class="entry">
+                <p class="entry-date">Oct 2025</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Career Essentials in Generative AI</h3>
+                    <p class="entry-org">Microsoft</p>
                 </div>
+            </article>
 
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>Introduction to Subagents</h4>
-                            <span class="issuer">Anthropic</span>
-                            <span class="date">Issued Apr 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">Subagents</span>
-                        <span class="cert-skill">Agentic AI</span>
-                    </div>
+            <article class="entry">
+                <p class="entry-date">Oct 2025</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Project Management Foundations</h3>
+                    <p class="entry-org">NASBA</p>
                 </div>
+            </article>
 
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>Introduction to Agent Skills</h4>
-                            <span class="issuer">Anthropic</span>
-                            <span class="date">Issued Apr 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">AI Agents</span>
-                        <span class="cert-skill">Agentic AI</span>
-                    </div>
+            <article class="entry">
+                <p class="entry-date">Apr 2025</p>
+                <div class="entry-body">
+                    <h3 class="entry-title">Certificate in Advanced English (C1)</h3>
+                    <p class="entry-org">Cambridge University Press &amp; Assessment</p>
                 </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>Model Context Protocol: Advanced Topics</h4>
-                            <span class="issuer">Anthropic</span>
-                            <span class="date">Issued Apr 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">MCP</span>
-                        <span class="cert-skill">Advanced AI Integration</span>
-                    </div>
-                </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>Introduction to Model Context Protocol</h4>
-                            <span class="issuer">Anthropic</span>
-                            <span class="date">Issued Apr 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">MCP</span>
-                        <span class="cert-skill">AI Tools</span>
-                    </div>
-                </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>Building with the Claude API</h4>
-                            <span class="issuer">Anthropic</span>
-                            <span class="date">Issued Apr 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">Claude API</span>
-                        <span class="cert-skill">API Integration</span>
-                        <span class="cert-skill">AI Development</span>
-                    </div>
-                </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>AI Fluency: Framework &amp; Foundations</h4>
-                            <span class="issuer">Anthropic</span>
-                            <span class="date">Issued Apr 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">Artificial Intelligence</span>
-                        <span class="cert-skill">AI Frameworks</span>
-                    </div>
-                </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>Claude Code in Action</h4>
-                            <span class="issuer">Anthropic</span>
-                            <span class="date">Issued Apr 2026</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">Claude Code</span>
-                        <span class="cert-skill">AI Development</span>
-                    </div>
-                </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">AI</div>
-                        <div class="cert-info">
-                            <h4>Career Essentials in Generative AI</h4>
-                            <span class="issuer">Microsoft</span>
-                            <span class="date">Issued Oct 2025</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">Generative AI</span>
-                        <span class="cert-skill">Prompt Engineering</span>
-                        <span class="cert-skill">Copilot</span>
-                    </div>
-                </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">PM</div>
-                        <div class="cert-info">
-                            <h4>Project Management Foundations</h4>
-                            <span class="issuer">NASBA</span>
-                            <span class="date">Issued Oct 2025</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">Project Planning</span>
-                        <span class="cert-skill">Estimation</span>
-                    </div>
-                </div>
-
-                <div class="cert-item">
-                    <div class="cert-header">
-                        <div class="cert-icon">EN</div> <!-- Placeholder Icon -->
-                        <div class="cert-info">
-                            <h4>Certificate in Advanced English C1</h4>
-                            <span class="issuer">Cambridge University Press & Assessment</span>
-                            <span class="date">Issued Apr 2025</span>
-                        </div>
-                    </div>
-
-                    <div class="cert-skills">
-                        <span class="cert-skill">English as a Second Language</span>
-                    </div>
-                </div>
-                </div>
-            </div>
-
-
-
-        </aside>
-    </div>
-
-    <!-- Contact Section (Centered) -->
-    <div class="contact-section" id="contact">
-        <section class="contact-inner">
-            <h2 class="section-title">Get in Touch</h2>
-            <p class="contact-subtitle">
-                Interested in collaboration or have a question? Send me a message directly.
-            </p>
-            <!-- ============================================================
-                 SECURE CONTACT FORM
-                 Features: Rate limiting, input validation, XSS sanitization,
-                 honeypot protection. See SecurityModule in <script> for logic.
-                 ============================================================ -->
-            <form action="https://formspree.io/f/xykprnrl" method="POST" class="contact-form" id="contactForm"
-                novalidate>
-
-                <!-- Rate Limit Warning (shown when user exceeds submission limit) -->
-                <div class="rate-limit-warning" id="rateLimitWarning" role="alert" aria-live="polite">
-                    <span class="warning-icon">⚠️</span>
-                    <span>Too many submissions. Please wait <span class="countdown" id="rateLimitCountdown">--</span>
-                        before trying again.</span>
-                </div>
-
-                <!-- Honeypot field: Hidden from humans, catches bots (OWASP bot protection) -->
-                <div class="form-honey" aria-hidden="true">
-                    <label for="website">Website (leave blank)</label>
-                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                </div>
-
-                <div class="form-group">
-                    <input type="text" id="name" name="name" placeholder=" " maxlength="100" autocomplete="name"
-                        aria-describedby="name-error">
-                    <label for="name">Name</label>
-                    <span class="form-error" id="name-error" role="alert"></span>
-                </div>
-                <div class="form-group">
-                    <input type="email" id="email" name="email" placeholder=" " maxlength="254" autocomplete="email"
-                        aria-describedby="email-error">
-                    <label for="email">Email</label>
-                    <span class="form-error" id="email-error" role="alert"></span>
-                </div>
-                <div class="form-group">
-                    <textarea id="message" name="message" rows="4" placeholder=" " maxlength="5000"
-                        aria-describedby="message-error"></textarea>
-                    <label for="message">Message</label>
-                    <span class="form-error" id="message-error" role="alert"></span>
-                </div>
-                <button type="submit" class="submit-btn" id="submitBtn" data-translate="sendMessage">Send
-                    Message</button>
-            </form>
+            </article>
         </section>
-    </div>
 
-    </div>
+        <section id="contact" class="cv-section">
+            <h2 class="section-heading">Contact</h2>
 
-    <footer>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/alessandro-giovanni-codeca-422094379" target="_blank"
-                rel="noopener noreferrer">
-                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                </svg>
-                LinkedIn
-            </a>
-            <a href="https://github.com/AlessandroGCodeca" target="_blank" rel="noopener noreferrer">
-                <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                </svg>
-                GitHub
-            </a>
+            <div class="entry">
+                <div class="entry-body entry-body--aligned">
+                    <p class="contact-intro">Have a question or an opportunity? Send me a message, or email
+                        <a href="mailto:alessandro.codeca@outlook.com">alessandro.codeca@outlook.com</a>.
+                    </p>
+                    <!-- ============================================================
+                         SECURE CONTACT FORM
+                         Features: Rate limiting, input validation, honeypot
+                         protection. See SecurityModule in script.js for logic.
+                         ============================================================ -->
+                    <form action="https://formspree.io/f/xykprnrl" method="POST" class="contact-form"
+                        id="contactForm" novalidate>
 
+                        <!-- Rate Limit Warning (shown when user exceeds submission limit) -->
+                        <p class="rate-limit-warning" id="rateLimitWarning" role="alert">
+                            Too many messages in a short time. Try again in
+                            <span id="rateLimitCountdown">--</span>.
+                        </p>
+
+                        <!-- Honeypot field: Hidden from humans, catches bots (OWASP bot protection) -->
+                        <div class="form-honey" aria-hidden="true">
+                            <label for="website">Website (leave blank)</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" maxlength="100" autocomplete="name"
+                                    aria-describedby="name-error">
+                                <span class="form-error" id="name-error" role="alert"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" maxlength="254" autocomplete="email"
+                                    aria-describedby="email-error">
+                                <span class="form-error" id="email-error" role="alert"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" maxlength="5000"
+                                aria-describedby="message-error"></textarea>
+                            <span class="form-error" id="message-error" role="alert"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Send message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Alessandro Giovanni Codecà</p>
+            <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/in/alessandro-giovanni-codeca-422094379" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://github.com/AlessandroGCodeca" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </li>
+            </ul>
+            <p>Local time in Prague: <span id="localTime">--:--</span></p>
         </div>
-        <div class="footer-info">
-            <span>Based in Prague 🇨🇿</span>
-            <span>Local Time: <span id="localTime">--:--</span></span>
-        </div>
-        <p>&copy; 2026 Alessandro Giovanni Codecà. All rights reserved.</p>
     </footer>
 
     <!-- Toast Notification -->
-    <div class="toast" id="successToast" role="alert" aria-live="polite">
-        <span class="toast-icon">✓</span>
-        <span>Message sent successfully!</span>
+    <div class="toast" id="successToast" role="status" aria-live="polite">
+        <span class="toast-text">Message sent.</span>
     </div>
 
     <!-- Back to Top Button -->
-    <button class="back-to-top" id="backToTopBtn" title="Back to Top" aria-label="Scroll to top">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 15l-6-6-6 6" />
+    <button class="icon-btn back-to-top" id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 15l6-6 6 6" />
         </svg>
     </button>
 
-
-
-    <!-- Coursework Modal -->
-    <dialog id="courseworkModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">Key Coursework</h3>
-                <button class="close-modal" id="closeModalBtn">&times;</button>
-            </div>
-            <div class="school-courses">
-                <span class="course-tag">Microeconomics</span>
-                <span class="course-tag">Accounting</span>
-                <span class="course-tag">Marketing</span>
-                <span class="course-tag">Financial Mathematics</span>
-            </div>
-
-
-        </div>
-    </dialog>
-    <script src="translations.js"></script>
     <script src="script.js"></script>
-
 </body>
 
 </html>

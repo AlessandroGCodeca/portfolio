@@ -44,18 +44,7 @@ let typeSpeed = 50;
 let currentTypeTimeout;
 
 function typeRoles(element) {
-    const lang = localStorage.getItem('preferredLanguage') || 'en';
-    // Use localized roles if available, otherwise fallback to English roles
-    const currentRoles = (typeof translations !== 'undefined' && translations[lang] && translations[lang].roles)
-        ? translations[lang].roles
-        : roles;
-
-    // Reset index if we switched languages and the new array is shorter
-    if (roleIndex >= currentRoles.length) {
-        roleIndex = 0;
-    }
-
-    const currentRole = currentRoles[roleIndex];
+    const currentRole = roles[roleIndex];
 
     if (isDeleting) {
         element.innerHTML = currentRole.substring(0, charIndex - 1);
@@ -82,84 +71,12 @@ function typeRoles(element) {
         // Finished deleting, move to next word
         isDeleting = false;
         charIndex = 0;
-        roleIndex = (roleIndex + 1) % currentRoles.length;
+        roleIndex = (roleIndex + 1) % roles.length;
         typeSpeed = 500;
     }
 
     clearTimeout(currentTypeTimeout);
     currentTypeTimeout = setTimeout(() => typeRoles(element), typeSpeed);
-}
-
-// Simple typewriter for static text (used for translations mainly)
-function typeWriter(text, element, speed = 50) {
-    let i = 0;
-    element.innerHTML = '';
-    element.classList.add('typing-active');
-    const cursor = document.createElement('span');
-    cursor.className = 'typing-cursor';
-    element.appendChild(cursor);
-
-    function type() {
-        if (i < text.length) {
-            cursor.before(text.charAt(i));
-            i++;
-            setTimeout(type, speed);
-        } else {
-            setTimeout(() => cursor.remove(), 2000);
-        }
-    }
-    type();
-}
-
-// Dropdown Logic
-function toggleLanguageMenu() {
-    const menu = document.getElementById('langMenu');
-    menu.classList.toggle('show');
-}
-
-// Close dropdown when clicking outside
-window.addEventListener('click', function (event) {
-    if (!event.target.matches('.lang-toggle') && !event.target.closest('.lang-toggle')) {
-        const dropdowns = document.getElementsByClassName("lang-menu");
-        for (let i = 0; i < dropdowns.length; i++) {
-            const openDropdown = dropdowns[i];
-            if (openDropdown.classList.contains('show')) {
-                openDropdown.classList.remove('show');
-            }
-        }
-    }
-});
-
-function switchLanguage(lang) {
-    const t = translations[lang];
-
-    // Update Dropdown Button UI
-    document.getElementById('currentLangFlag').textContent = t.flag;
-    document.getElementById('currentLangName').textContent = t.name;
-
-    // Close menu
-    document.getElementById('langMenu').classList.remove('show');
-
-    // Force the typing animation to delete and transition to the new language
-    const subtitleEl = document.querySelector('.subtitle');
-    if (subtitleEl) {
-        isDeleting = true;
-    }
-
-    // Update UI text (every element sharing a key, e.g. all "View Code" buttons)
-    document.querySelectorAll('[data-translate]').forEach(el => {
-        const value = t[el.dataset.translate];
-        if (typeof value === 'string') el.textContent = value;
-    });
-
-    document.querySelector('.bio').textContent = t.profileText;
-
-    // Serve the Czech CV for Czech, the English CV otherwise
-    const cvBtn = document.getElementById('downloadCvBtn');
-    if (cvBtn) cvBtn.setAttribute('href', t.cvFile || translations.en.cvFile);
-
-    // Save preference
-    localStorage.setItem('preferredLanguage', lang);
 }
 
 // Mobile Menu Functions
@@ -209,12 +126,13 @@ function showToast() {
    Implements client-side security features for static sites:
    - Rate limiting with localStorage tracking
    - Schema-based input validation
-   - XSS sanitization
    - Honeypot bot protection
-   
+
    Note: This is defense-in-depth for static sites. Formspree also
-   provides server-side spam protection. These measures provide
-   additional security and user experience improvements.
+   provides server-side spam protection. Messages are sent exactly as
+   typed: escaping is the job of whatever displays them (Formspree's
+   emails and dashboard), and escaping here would garble apostrophes,
+   slashes and URLs in every message.
    ==================================================================== */
 const SecurityModule = {
 
@@ -337,34 +255,6 @@ const SecurityModule = {
         if (seconds < 60) return `${seconds} seconds`;
         const minutes = Math.ceil(seconds / 60);
         return `${minutes} minute${minutes !== 1 ? 's' : ''}`;
-    },
-
-    // ================================================================
-    // XSS SANITIZATION
-    // Escapes HTML entities to prevent script injection
-    // (OWASP XSS Prevention Cheat Sheet)
-    // ================================================================
-
-    /**
-     * Sanitize string by escaping HTML entities
-     * @param {string} str - Input string to sanitize
-     * @returns {string} Sanitized string
-     */
-    sanitizeHTML(str) {
-        if (typeof str !== 'string') return '';
-
-        const htmlEntities = {
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#x27;',
-            '/': '&#x2F;',
-            '`': '&#x60;',
-            '=': '&#x3D;'
-        };
-
-        return str.replace(/[&<>"'`=/]/g, char => htmlEntities[char]);
     },
 
     /**
@@ -612,17 +502,15 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // 4. Sanitize inputs before submission
-        document.getElementById('name').value = SecurityModule.sanitizeHTML(formData.name);
-        document.getElementById('message').value = SecurityModule.sanitizeHTML(formData.message);
-        // Note: Email is not HTML-sanitized to preserve valid email format
-
-        // 5. Record submission for rate limiting
+        // 4. Record submission for rate limiting
         SecurityModule.recordSubmission();
 
-        // 6. Submit the form to Formspree
+        // 5. Submit the form to Formspree (values sent as typed, trimmed)
         // Using fetch for better control over success/error handling
         const submitData = new FormData(form);
+        for (const [field, value] of Object.entries(formData)) {
+            submitData.set(field, SecurityModule.cleanInput(value));
+        }
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
@@ -725,16 +613,6 @@ window.addEventListener('DOMContentLoaded', () => {
     // Theme toggle
     document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 
-    // Language menu toggle
-    document.getElementById('langToggleBtn').addEventListener('click', toggleLanguageMenu);
-
-    // Language options
-    document.querySelectorAll('.lang-option[data-lang]').forEach(option => {
-        option.addEventListener('click', () => {
-            switchLanguage(option.getAttribute('data-lang'));
-        });
-    });
-
     // Copy email button
     document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
 
@@ -753,9 +631,13 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById('courseworkModal').showModal();
     });
 
-    // Coursework modal close
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-        document.getElementById('courseworkModal').close();
+    // Coursework modal close (X button, or a click on the backdrop outside the dialog box)
+    const courseworkModal = document.getElementById('courseworkModal');
+    document.getElementById('closeModalBtn').addEventListener('click', () => courseworkModal.close());
+    courseworkModal.addEventListener('click', (e) => {
+        const r = courseworkModal.getBoundingClientRect();
+        const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        if (outside) courseworkModal.close();
     });
 
     // ================================================================
@@ -766,13 +648,7 @@ window.addEventListener('DOMContentLoaded', () => {
     updateThemeIcon(savedTheme);
     updateThemeColor(savedTheme);
 
-    // Language
-    const savedLang = localStorage.getItem('preferredLanguage') || 'en';
-    if (savedLang !== 'en') {
-        switchLanguage(savedLang);
-    }
-
-    // Start infinite typing animation for all languages
+    // Start infinite typing animation
     const subtitle = document.querySelector('.subtitle');
     if (subtitle) {
         // Clear initial text to start animation clean
@@ -974,7 +850,6 @@ updateTime();
 
 // Active Navigation Logic with Sliding Underline
 function initActiveNav() {
-    const sections = document.querySelectorAll('section');
     const navLinks = document.querySelectorAll('.nav-link');
     const navContainer = document.querySelector('.nav-links');
 
@@ -997,38 +872,38 @@ function initActiveNav() {
         indicator.style.width = linkRect.width + 'px';
     }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                if (!id) return;
+    // Each nav link's own target (sections and sidebar blocks alike).
+    // The active one is the last target whose top has passed a line 30% down the
+    // viewport; at the very bottom of the page the last target wins.
+    const targets = [...navLinks]
+        .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+        .filter(t => t.el);
 
-                let activeLink = null;
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + id) {
-                        link.classList.add('active');
-                        activeLink = link;
-                    }
-                });
-                updateIndicator(activeLink);
-            }
+    let current = null;
+    function setActive() {
+        const line = window.innerHeight * 0.3;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        let active = null;
+        targets.forEach(t => {
+            if (t.el.getBoundingClientRect().top <= line) active = t;
         });
-    }, { threshold: 0.4 });
+        if (atBottom && targets.length) active = targets[targets.length - 1];
+        const link = active ? active.link : null;
+        if (link === current) return;
+        current = link;
+        navLinks.forEach(l => l.classList.toggle('active', l === link));
+        updateIndicator(link);
+    }
 
-    sections.forEach(section => observer.observe(section));
-
-    // Update indicator on resize
-    window.addEventListener('resize', () => {
-        const active = document.querySelector('.nav-link.active');
-        updateIndicator(active);
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { setActive(); ticking = false; });
     });
+    window.addEventListener('resize', () => updateIndicator(current));
+    setActive();
 }
-
-// Init Interactive Features
-window.addEventListener('scroll', () => {
-    // Handled by observer mostly, but active nav fallback can act here 
-});
 
 initActiveNav();
 

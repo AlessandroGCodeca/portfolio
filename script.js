@@ -2,127 +2,42 @@
 // Alessandro Giovanni Codecà - Portfolio Scripts
 // ================================================================
 
-// Dark Mode Logic
-function toggleTheme() {
-    const body = document.body;
-    const currentTheme = body.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-    body.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    updateThemeIcon(newTheme);
-    updateThemeColor(newTheme);
-}
-
-function updateThemeColor(theme) {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-        meta.setAttribute('content', theme === 'dark' ? '#0F172A' : '#F8FAFC');
-    }
-}
-
-function updateThemeIcon(theme) {
+// ---------------------------------------------------------------- Theme
+function applyTheme(theme) {
+    document.body.setAttribute('data-theme', theme);
     const btn = document.getElementById('themeToggle');
-    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    if (btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1722' : '#FFFFFF');
 }
 
-
-
-// Advanced Typing Animation Logic
-const roles = [
-    "Business Administration Student · VŠE Prague",
-    "Finance Enthusiast",
-    "AI Enthusiast",
-    "Lifelong Learner",
-    "Problem Solver"
-];
-
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typeSpeed = 50;
-let currentTypeTimeout;
-
-function typeRoles(element) {
-    const currentRole = roles[roleIndex];
-
-    if (isDeleting) {
-        element.innerHTML = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-        typeSpeed = 30; // Faster deleting
-    } else {
-        element.innerHTML = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-        typeSpeed = 80; // Normal typing
-    }
-
-    // Ensure cursor is always there
-    if (!element.querySelector('.typing-cursor')) {
-        const cursor = document.createElement('span');
-        cursor.className = 'typing-cursor';
-        element.appendChild(cursor);
-    }
-
-    if (!isDeleting && charIndex === currentRole.length) {
-        // Finished typing word, pause then delete
-        typeSpeed = 2000;
-        isDeleting = true;
-    } else if (isDeleting && charIndex <= 0) {
-        // Finished deleting, move to next word
-        isDeleting = false;
-        charIndex = 0;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typeSpeed = 500;
-    }
-
-    clearTimeout(currentTypeTimeout);
-    currentTypeTimeout = setTimeout(() => typeRoles(element), typeSpeed);
+function toggleTheme() {
+    const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+        localStorage.setItem('theme', next);
+    } catch (e) { /* storage unavailable: theme still applies for this visit */ }
 }
 
-// Mobile Menu Functions
-function toggleMobileMenu() {
-    const navLinks = document.getElementById('navLinks');
-    const hamburger = document.getElementById('mobileMenuBtn');
-    const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
-
-    navLinks.classList.toggle('mobile-active');
-    hamburger.classList.toggle('active');
-    hamburger.setAttribute('aria-expanded', !isExpanded);
+// ---------------------------------------------------------- Mobile menu
+function setMobileMenu(open) {
+    document.getElementById('navLinks').classList.toggle('is-open', open);
+    document.getElementById('mobileMenuBtn').setAttribute('aria-expanded', String(open));
 }
 
-function closeMobileMenu() {
-    const navLinks = document.getElementById('navLinks');
-    const hamburger = document.getElementById('mobileMenuBtn');
-
-    navLinks.classList.remove('mobile-active');
-    hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded', 'false');
-}
-
-// Copy Email Function
-function copyEmail() {
-    const email = 'alessandro.codeca@outlook.com';
-    navigator.clipboard.writeText(email).then(() => {
-        const tooltip = document.getElementById('copyTooltip');
-        tooltip.classList.add('show');
-        setTimeout(() => {
-            tooltip.classList.remove('show');
-        }, 2000);
-    });
-}
-
-// Toast Notification Function
-function showToast() {
+// ---------------------------------------------------------------- Toast
+function showToast(message, isError = false) {
     const toast = document.getElementById('successToast');
+    toast.querySelector('.toast-text').textContent = message;
+    toast.classList.toggle('is-error', isError);
     toast.classList.add('show');
-    setTimeout(() => {
-        toast.classList.remove('show');
-    }, 5000);
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove('show'), 5000);
 }
 
 /* ====================================================================
    SECURITY MODULE (OWASP Best Practices)
-   
+
    Implements client-side security features for static sites:
    - Rate limiting with localStorage tracking
    - Schema-based input validation
@@ -136,10 +51,6 @@ function showToast() {
    ==================================================================== */
 const SecurityModule = {
 
-    // ================================================================
-    // CONFIGURATION
-    // Adjust these values to tune rate limiting behavior
-    // ================================================================
     config: {
         // Rate limit: max submissions per time window
         maxSubmissions: 3,
@@ -154,102 +65,66 @@ const SecurityModule = {
                 maxLength: 100,
                 // Allow letters, spaces, hyphens, apostrophes, periods (international names)
                 pattern: /^[\p{L}\s\-'.]+$/u,
-                errorRequired: 'Please enter your name.',
-                errorInvalid: 'Name contains invalid characters.',
-                errorLength: 'Name must be under 100 characters.'
+                errorRequired: 'Enter your name.',
+                errorInvalid: 'Use letters, spaces, hyphens, apostrophes or full stops in your name.',
+                errorLength: 'Keep your name under 100 characters.'
             },
             email: {
                 minLength: 5,
                 maxLength: 254,
                 // Simplified RFC 5322 email pattern
                 pattern: /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/,
-                errorRequired: 'Please enter your email address.',
-                errorInvalid: 'Please enter a valid email address.',
-                errorLength: 'Email must be under 254 characters.'
+                errorRequired: 'Enter your email address.',
+                errorInvalid: 'Enter an email address like name@example.com.',
+                errorLength: 'Keep your email address under 254 characters.'
             },
             message: {
                 minLength: 1,
                 maxLength: 5000,
-                // Allow most printable characters and newlines
-                pattern: null, // Will sanitize instead
-                errorRequired: 'Please enter a message.',
-                errorLength: 'Message must be under 5000 characters.'
+                pattern: null,
+                errorRequired: 'Write a message.',
+                errorLength: 'Keep your message under 5000 characters.'
             }
         }
     },
 
-    // ================================================================
-    // RATE LIMITING
-    // Prevents rapid-fire form submissions (OWASP rate limiting)
-    // Uses localStorage to track submission timestamps
-    // ================================================================
-
-    /**
-     * Get rate limit data from localStorage
-     * @returns {Object} Rate limit data with submissions array
-     */
+    // ---------------------------------------------------- Rate limiting
     getRateLimitData() {
         try {
             const data = localStorage.getItem(this.config.storageKey);
             return data ? JSON.parse(data) : { submissions: [] };
         } catch (e) {
-            console.warn('SecurityModule: localStorage unavailable');
             return { submissions: [] };
         }
     },
 
-    /**
-     * Save rate limit data to localStorage
-     * @param {Object} data - Rate limit data to save
-     */
     setRateLimitData(data) {
         try {
             localStorage.setItem(this.config.storageKey, JSON.stringify(data));
-        } catch (e) {
-            console.warn('SecurityModule: Could not save rate limit data');
-        }
+        } catch (e) { /* storage unavailable: rate limiting is best-effort */ }
     },
 
-    /**
-     * Check if user is rate limited
-     * @returns {Object} { limited: boolean, resetIn: milliseconds }
-     */
+    /** @returns {{limited: boolean, resetIn: number}} */
     checkRateLimit() {
         const now = Date.now();
-        const data = this.getRateLimitData();
-
-        // Filter out expired submissions (outside time window)
-        const recentSubmissions = data.submissions.filter(
+        const recent = this.getRateLimitData().submissions.filter(
             timestamp => now - timestamp < this.config.timeWindow
         );
+        this.setRateLimitData({ submissions: recent });
 
-        // Update stored data with only recent submissions
-        this.setRateLimitData({ submissions: recentSubmissions });
-
-        if (recentSubmissions.length >= this.config.maxSubmissions) {
-            // Calculate time until oldest submission expires
-            const oldestSubmission = Math.min(...recentSubmissions);
-            const resetIn = (oldestSubmission + this.config.timeWindow) - now;
+        if (recent.length >= this.config.maxSubmissions) {
+            const resetIn = (Math.min(...recent) + this.config.timeWindow) - now;
             return { limited: true, resetIn: Math.max(0, resetIn) };
         }
-
         return { limited: false, resetIn: 0 };
     },
 
-    /**
-     * Record a new form submission attempt
-     */
     recordSubmission() {
         const data = this.getRateLimitData();
         data.submissions.push(Date.now());
         this.setRateLimitData(data);
     },
 
-    /**
-     * Format milliseconds as human-readable countdown
-     * @param {number} ms - Milliseconds
-     * @returns {string} Formatted time string
-     */
     formatCountdown(ms) {
         const seconds = Math.ceil(ms / 1000);
         if (seconds < 60) return `${seconds} seconds`;
@@ -257,630 +132,171 @@ const SecurityModule = {
         return `${minutes} minute${minutes !== 1 ? 's' : ''}`;
     },
 
-    /**
-     * Remove potentially dangerous patterns from input
-     * @param {string} str - Input string
-     * @returns {string} Cleaned string
-     */
+    // ------------------------------------------------------- Validation
     cleanInput(str) {
         if (typeof str !== 'string') return '';
-
-        // Remove null bytes
-        str = str.replace(/\0/g, '');
-
-        // Trim whitespace
-        str = str.trim();
-
-        return str;
+        return str.replace(/\0/g, '').trim();
     },
 
-    // ================================================================
-    // INPUT VALIDATION
-    // Schema-based validation with type checks and length limits
-    // (OWASP Input Validation Cheat Sheet)
-    // ================================================================
-
-    /**
-     * Validate a single field against its schema
-     * @param {string} fieldName - Name of the field
-     * @param {string} value - Value to validate
-     * @returns {Object} { valid: boolean, error: string|null }
-     */
+    /** @returns {{valid: boolean, error: string|null}} */
     validateField(fieldName, value) {
         const schema = this.config.validation[fieldName];
         if (!schema) return { valid: true, error: null };
 
-        // Clean the input first
         const cleaned = this.cleanInput(value);
-
-        // Check required (empty after cleaning)
-        if (cleaned.length < schema.minLength) {
-            return { valid: false, error: schema.errorRequired };
-        }
-
-        // Check max length
-        if (cleaned.length > schema.maxLength) {
-            return { valid: false, error: schema.errorLength };
-        }
-
-        // Check pattern (if defined)
-        if (schema.pattern && !schema.pattern.test(cleaned)) {
-            return { valid: false, error: schema.errorInvalid };
-        }
-
+        if (cleaned.length < schema.minLength) return { valid: false, error: schema.errorRequired };
+        if (cleaned.length > schema.maxLength) return { valid: false, error: schema.errorLength };
+        if (schema.pattern && !schema.pattern.test(cleaned)) return { valid: false, error: schema.errorInvalid };
         return { valid: true, error: null };
     },
 
-    /**
-     * Validate all form fields
-     * @param {Object} fields - Object with field names as keys
-     * @returns {Object} { valid: boolean, errors: {fieldName: error} }
-     */
+    /** @returns {{valid: boolean, errors: Object<string, string>}} */
     validateForm(fields) {
         const errors = {};
-        let valid = true;
-
         for (const [fieldName, value] of Object.entries(fields)) {
             const result = this.validateField(fieldName, value);
-            if (!result.valid) {
-                valid = false;
-                errors[fieldName] = result.error;
-            }
+            if (!result.valid) errors[fieldName] = result.error;
         }
-
-        return { valid, errors };
+        return { valid: Object.keys(errors).length === 0, errors };
     },
 
-    // ================================================================
-    // HONEYPOT PROTECTION
-    // Hidden field that bots typically fill out
-    // (OWASP Bot Detection)
-    // ================================================================
-
-    /**
-     * Check if honeypot field was filled (indicates bot)
-     * @param {string} honeypotValue - Value of honeypot field
-     * @returns {boolean} True if likely a bot
-     */
+    // --------------------------------------------------------- Honeypot
     checkHoneypot(honeypotValue) {
-        // If honeypot has any value, it's likely a bot
-        return honeypotValue && honeypotValue.trim().length > 0;
+        return Boolean(honeypotValue && honeypotValue.trim().length > 0);
     }
 };
 
 // ================================================================
-// FORM SUBMISSION HANDLER
-// Integrates all security features with the contact form
+// CONTACT FORM
 // ================================================================
-document.addEventListener('DOMContentLoaded', () => {
+function initContactForm() {
     const form = document.getElementById('contactForm');
     if (!form) return;
 
     const submitBtn = document.getElementById('submitBtn');
     const rateLimitWarning = document.getElementById('rateLimitWarning');
     const countdownEl = document.getElementById('rateLimitCountdown');
-
+    const fields = ['name', 'email', 'message'];
     let countdownInterval = null;
 
-    /**
-     * Show validation error for a field
-     */
     function showFieldError(fieldName, message) {
-        const group = document.getElementById(fieldName).closest('.form-group');
+        document.getElementById(fieldName).closest('.form-group').classList.add('has-error');
         const errorEl = document.getElementById(`${fieldName}-error`);
-
-        group.classList.add('has-error');
         errorEl.textContent = message;
         errorEl.classList.add('show');
     }
 
-    /**
-     * Clear validation error for a field
-     */
     function clearFieldError(fieldName) {
-        const group = document.getElementById(fieldName).closest('.form-group');
+        document.getElementById(fieldName).closest('.form-group').classList.remove('has-error');
         const errorEl = document.getElementById(`${fieldName}-error`);
-
-        group.classList.remove('has-error');
         errorEl.textContent = '';
         errorEl.classList.remove('show');
     }
 
-    /**
-     * Clear all validation errors
-     */
-    function clearAllErrors() {
-        ['name', 'email', 'message'].forEach(clearFieldError);
+    function setLimited(limited, resetIn = 0) {
+        rateLimitWarning.classList.toggle('show', limited);
+        submitBtn.disabled = limited;
+        if (countdownInterval) clearInterval(countdownInterval);
+        if (!limited) return;
+
+        const endTime = Date.now() + resetIn;
+        countdownEl.textContent = SecurityModule.formatCountdown(resetIn);
+        countdownInterval = setInterval(() => {
+            const remaining = endTime - Date.now();
+            if (remaining <= 0) {
+                setLimited(false);
+            } else {
+                countdownEl.textContent = SecurityModule.formatCountdown(remaining);
+            }
+        }, 1000);
     }
 
-    /**
-     * Update rate limit UI
-     */
-    function updateRateLimitUI(limited, resetIn) {
-        if (limited) {
-            rateLimitWarning.classList.add('show');
-            submitBtn.disabled = true;
-            submitBtn.style.opacity = '0.5';
-            submitBtn.style.cursor = 'not-allowed';
-
-            // Update countdown
-            countdownEl.textContent = SecurityModule.formatCountdown(resetIn);
-
-            // Clear any existing interval
-            if (countdownInterval) clearInterval(countdownInterval);
-
-            // Start countdown timer
-            const endTime = Date.now() + resetIn;
-            countdownInterval = setInterval(() => {
-                const remaining = endTime - Date.now();
-                if (remaining <= 0) {
-                    clearInterval(countdownInterval);
-                    rateLimitWarning.classList.remove('show');
-                    submitBtn.disabled = false;
-                    submitBtn.style.opacity = '';
-                    submitBtn.style.cursor = '';
-                } else {
-                    countdownEl.textContent = SecurityModule.formatCountdown(remaining);
-                }
-            }, 1000);
-        } else {
-            rateLimitWarning.classList.remove('show');
-            submitBtn.disabled = false;
-            submitBtn.style.opacity = '';
-            submitBtn.style.cursor = '';
-        }
-    }
-
-    // Check rate limit on page load
     const initialCheck = SecurityModule.checkRateLimit();
-    if (initialCheck.limited) {
-        updateRateLimitUI(true, initialCheck.resetIn);
-    }
+    if (initialCheck.limited) setLimited(true, initialCheck.resetIn);
 
-    // Real-time validation on input blur
-    ['name', 'email', 'message'].forEach(fieldName => {
+    // Validate on blur; clear the error as soon as the visitor edits the field
+    fields.forEach(fieldName => {
         const input = document.getElementById(fieldName);
-        if (input) {
-            input.addEventListener('blur', () => {
-                const result = SecurityModule.validateField(fieldName, input.value);
-                if (!result.valid) {
-                    showFieldError(fieldName, result.error);
-                } else {
-                    clearFieldError(fieldName);
-                }
-            });
-
-            // Clear error when user starts typing
-            input.addEventListener('input', () => {
-                clearFieldError(fieldName);
-            });
-        }
+        input.addEventListener('blur', () => {
+            const result = SecurityModule.validateField(fieldName, input.value);
+            if (result.valid) clearFieldError(fieldName);
+            else showFieldError(fieldName, result.error);
+        });
+        input.addEventListener('input', () => clearFieldError(fieldName));
     });
 
-    // Form submission handler
-    form.addEventListener('submit', function (e) {
-        // Always prevent default first - we'll submit programmatically if valid
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
+        fields.forEach(clearFieldError);
 
-        clearAllErrors();
-
-        // 1. Check honeypot (bot protection)
-        const honeypotValue = document.getElementById('website').value;
-        if (SecurityModule.checkHoneypot(honeypotValue)) {
-            // Silently reject bot submissions
-            // Show fake success to confuse bots
-            console.log('SecurityModule: Honeypot triggered');
-            showToast();
+        // 1. Honeypot: bots get a fake success and nothing is sent
+        if (SecurityModule.checkHoneypot(document.getElementById('website').value)) {
+            showToast('Message sent.');
             form.reset();
             return;
         }
 
-        // 2. Check rate limit
+        // 2. Rate limit
         const rateCheck = SecurityModule.checkRateLimit();
         if (rateCheck.limited) {
-            updateRateLimitUI(true, rateCheck.resetIn);
+            setLimited(true, rateCheck.resetIn);
             return;
         }
 
-        // 3. Validate all fields
-        const formData = {
-            name: document.getElementById('name').value,
-            email: document.getElementById('email').value,
-            message: document.getElementById('message').value
-        };
-
+        // 3. Validate
+        const formData = Object.fromEntries(fields.map(f => [f, document.getElementById(f).value]));
         const validation = SecurityModule.validateForm(formData);
-
         if (!validation.valid) {
-            // Show all validation errors
-            for (const [field, error] of Object.entries(validation.errors)) {
-                showFieldError(field, error);
-            }
-            // Focus first field with error
-            const firstErrorField = Object.keys(validation.errors)[0];
-            document.getElementById(firstErrorField).focus();
+            for (const [field, error] of Object.entries(validation.errors)) showFieldError(field, error);
+            document.getElementById(Object.keys(validation.errors)[0]).focus();
             return;
         }
 
-        // 4. Record submission for rate limiting
+        // 4. Send to Formspree (values sent as typed, trimmed)
         SecurityModule.recordSubmission();
-
-        // 5. Submit the form to Formspree (values sent as typed, trimmed)
-        // Using fetch for better control over success/error handling
         const submitData = new FormData(form);
         for (const [field, value] of Object.entries(formData)) {
             submitData.set(field, SecurityModule.cleanInput(value));
         }
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+        submitBtn.textContent = 'Sending…';
 
         fetch(form.action, {
             method: 'POST',
             body: submitData,
-            headers: {
-                'Accept': 'application/json'
-            }
+            headers: { 'Accept': 'application/json' }
         })
             .then(response => {
-                if (response.ok) {
-                    showToast();
-                    form.reset();
-                } else {
-                    throw new Error('Submission failed');
-                }
+                if (!response.ok) throw new Error(`Formspree responded ${response.status}`);
+                showToast('Message sent.');
+                form.reset();
             })
             .catch(error => {
                 console.error('Form submission error:', error);
-                // Show error toast (reuse existing toast with different message)
-                const toast = document.getElementById('successToast');
-                toast.querySelector('span:last-child').textContent = 'Failed to send. Please try again.';
-                toast.style.background = '#DC2626';
-                toast.classList.add('show');
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                    toast.querySelector('span:last-child').textContent = 'Message sent successfully!';
-                    toast.style.background = '';
-                }, 5000);
+                showToast('Message not sent. Check your connection and try again, or email me directly.', true);
             })
             .finally(() => {
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
-
-                // Check if now rate limited
+                submitBtn.textContent = 'Send message';
                 const postCheck = SecurityModule.checkRateLimit();
-                if (postCheck.limited) {
-                    updateRateLimitUI(true, postCheck.resetIn);
-                }
+                if (postCheck.limited) setLimited(true, postCheck.resetIn);
             });
     });
-});
-
-// Scroll Progress & Back to Top (debounced with rAF)
-let scrollTicking = false;
-window.addEventListener('scroll', function () {
-    if (!scrollTicking) {
-        requestAnimationFrame(function () {
-            // Progress Bar
-            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrolled = (winScroll / height) * 100;
-            document.getElementById("progressBar").style.width = scrolled + "%";
-
-            // Back to Top Button
-            const backToTopBtn = document.querySelector('.back-to-top');
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                backToTopBtn.classList.add('visible');
-            } else {
-                backToTopBtn.classList.remove('visible');
-            }
-            scrollTicking = false;
-        });
-        scrollTicking = true;
-    }
-});
-
-// Initialization
-window.addEventListener('DOMContentLoaded', () => {
-    // ================================================================
-    // EVENT LISTENER BINDINGS (CSP-compliant, no inline handlers)
-    // ================================================================
-
-    // Hamburger menu
-    document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
-
-    // Nav links close mobile menu on click + section highlight flash
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', (e) => {
-            closeMobileMenu();
-            // Section highlight flash
-            const targetId = link.getAttribute('href');
-            if (targetId && targetId.startsWith('#')) {
-                const targetSection = document.querySelector(targetId);
-                if (targetSection) {
-                    targetSection.classList.remove('section-highlight');
-                    // Force reflow to restart animation
-                    void targetSection.offsetWidth;
-                    targetSection.classList.add('section-highlight');
-                    targetSection.addEventListener('animationend', () => {
-                        targetSection.classList.remove('section-highlight');
-                    }, { once: true });
-                }
-            }
-        });
-    });
-
-    // Theme toggle
-    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
-
-    // Copy email button
-    document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
-
-    // Scroll down indicator
-    document.getElementById('scrollDownIndicator').addEventListener('click', () => {
-        window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
-    });
-
-    // Back to top button
-    document.getElementById('backToTopBtn').addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Coursework modal open
-    document.getElementById('showCourseworkBtn').addEventListener('click', () => {
-        document.getElementById('courseworkModal').showModal();
-    });
-
-    // Coursework modal close (X button, or a click on the backdrop outside the dialog box)
-    const courseworkModal = document.getElementById('courseworkModal');
-    document.getElementById('closeModalBtn').addEventListener('click', () => courseworkModal.close());
-    courseworkModal.addEventListener('click', (e) => {
-        const r = courseworkModal.getBoundingClientRect();
-        const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        if (outside) courseworkModal.close();
-    });
-
-    // ================================================================
-
-    // Theme
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    document.body.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-    updateThemeColor(savedTheme);
-
-    // Start infinite typing animation
-    const subtitle = document.querySelector('.subtitle');
-    if (subtitle) {
-        // Clear initial text to start animation clean
-        subtitle.innerHTML = '';
-        typeRoles(subtitle);
-    }
-
-    // Scroll Animation Observer Setup
-    const observerOptions = {
-        threshold: 0.01,
-        rootMargin: "0px 0px -20px 0px"
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    // Only apply reveal to content-level elements, NOT wrapper sections.
-    // #projects timeline items are handled separately by initProjectStagger().
-    document.querySelectorAll('section[id], .contact-inner, .sidebar-section').forEach(el => {
-        el.classList.add('reveal');
-        observer.observe(el);
-    });
-    document.querySelectorAll('.timeline-item').forEach(el => {
-        if (!el.closest('#projects')) {
-            el.classList.add('reveal');
-            observer.observe(el);
-        }
-    });
-
-    // Observe Progress Bars independently
-    const barObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const el = entry.target;
-                // Animate width
-                el.style.width = el.getAttribute('data-width');
-                barObserver.unobserve(el);
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.progress-fill').forEach(el => {
-        // Store original width from inline style
-        const targetWidth = el.style.width;
-        // Set to 0 initially
-        el.style.width = '0%';
-        el.setAttribute('data-width', targetWidth);
-        barObserver.observe(el);
-    });
-
-    // Initialize visual effects (desktop only for tilt/spotlight)
-    if (window.matchMedia("(min-width: 769px)").matches) {
-        initTilt();
-        initSpotlight();
-    }
-
-    // Init Final Polish
-    initProjectStagger();
-    initMagneticButtons();
-    initStaggeredReveals();
-});
-
-
-// 3D Tilt Logic — only on timeline cards, not sidebars
-function initTilt() {
-    const cards = document.querySelectorAll('.timeline-item');
-
-    cards.forEach(card => {
-        card.classList.add('tilt-card');
-
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const cx = rect.width / 2;
-            const cy = rect.height / 2;
-            const rotateX = ((y - cy) / cy) * -5;
-            const rotateY = ((x - cx) / cx) * 5;
-            card.style.transition = 'transform 0.05s linear';
-            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1)';
-            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        });
-    });
 }
 
-// Spotlight cursor glow on cards
-function initSpotlight() {
-    const cards = document.querySelectorAll('.timeline-item, .cert-item');
-    cards.forEach(card => {
-        card.classList.add('spotlight');
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-        });
-        card.addEventListener('mouseleave', () => {
-            card.style.setProperty('--mouse-x', '-9999px');
-            card.style.setProperty('--mouse-y', '-9999px');
-        });
-    });
-}
-
-// Staggered entry for project cards — more dramatic than default reveal
-function initProjectStagger() {
-    const projectSection = document.querySelector('#projects');
-    if (!projectSection) return;
-
-    const items = projectSection.querySelectorAll('.timeline-item');
-    items.forEach(item => item.classList.add('stagger-hidden', 'stagger-project'));
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                items.forEach((item, i) => {
-                    setTimeout(() => item.classList.add('stagger-visible'), i * 120);
-                });
-                observer.disconnect();
-            }
-        });
-    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-
-    observer.observe(projectSection);
-}
-
-// Magnetic Button Logic
-function initMagneticButtons() {
-    const buttons = document.querySelectorAll('.submit-btn, .social-links a, .lang-toggle, .back-to-top');
-
-    buttons.forEach(btn => {
-        btn.classList.add('magnetic');
-
-        btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-
-            // Magnetic pull strength
-            btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
-        });
-
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'translate(0, 0)';
-        });
-    });
-}
-
-// Staggered Reveal Logic
-function initStaggeredReveals() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -30px 0px"
-    };
-
-    const staggerObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const parent = entry.target;
-                const children = parent.querySelectorAll('.stagger-hidden');
-
-                children.forEach((child, index) => {
-                    setTimeout(() => {
-                        child.classList.add('stagger-visible');
-                    }, index * 100); // 100ms delay between each item
-                });
-
-                staggerObserver.unobserve(parent);
-            }
-        });
-    }, observerOptions);
-
-    // Observe containers (Timeline & Skills)
-    document.querySelectorAll('.timeline-group, .skill-category').forEach(group => {
-        const children = group.querySelectorAll('.timeline-item, .skill-item');
-        children.forEach(child => child.classList.add('stagger-hidden'));
-        staggerObserver.observe(group);
-    });
-}
-
-// Live Time
-function updateTime() {
-    const timeEl = document.getElementById('localTime');
-    if (timeEl) {
-        const now = new Date();
-        timeEl.textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Prague' });
-    }
-}
-setInterval(updateTime, 1000);
-updateTime();
-
-// Active Navigation Logic with Sliding Underline
+// ================================================================
+// ACTIVE NAVIGATION
+// The active link is the last nav target whose top has passed a line
+// 30% down the viewport; at the very bottom of the page the last wins.
+// ================================================================
 function initActiveNav() {
-    const navLinks = document.querySelectorAll('.nav-link');
-    const navContainer = document.querySelector('.nav-links');
-
-    // Create sliding indicator element
-    const indicator = document.createElement('div');
-    indicator.className = 'nav-indicator';
-    if (navContainer) {
-        navContainer.style.position = 'relative';
-        navContainer.appendChild(indicator);
-    }
-
-    function updateIndicator(activeLink) {
-        if (!activeLink || !navContainer) {
-            indicator.style.width = '0';
-            return;
-        }
-        const linkRect = activeLink.getBoundingClientRect();
-        const containerRect = navContainer.getBoundingClientRect();
-        indicator.style.left = (linkRect.left - containerRect.left) + 'px';
-        indicator.style.width = linkRect.width + 'px';
-    }
-
-    // Each nav link's own target (sections and sidebar blocks alike).
-    // The active one is the last target whose top has passed a line 30% down the
-    // viewport; at the very bottom of the page the last target wins.
-    const targets = [...navLinks]
+    const targets = [...document.querySelectorAll('.nav-link')]
         .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
         .filter(t => t.el);
-
     let current = null;
-    function setActive() {
+
+    function update() {
         const line = window.innerHeight * 0.3;
         const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
         let active = null;
@@ -888,45 +304,81 @@ function initActiveNav() {
             if (t.el.getBoundingClientRect().top <= line) active = t;
         });
         if (atBottom && targets.length) active = targets[targets.length - 1];
+
         const link = active ? active.link : null;
         if (link === current) return;
+        if (current) {
+            current.classList.remove('active');
+            current.removeAttribute('aria-current');
+        }
+        if (link) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'location');
+        }
         current = link;
-        navLinks.forEach(l => l.classList.toggle('active', l === link));
-        updateIndicator(link);
     }
 
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => { setActive(); ticking = false; });
+    return update;
+}
+
+// ================================================================
+// INITIALISATION
+// ================================================================
+document.addEventListener('DOMContentLoaded', () => {
+    let savedTheme = 'light';
+    try {
+        savedTheme = localStorage.getItem('theme') || 'light';
+    } catch (e) { /* storage unavailable */ }
+    applyTheme(savedTheme);
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+    // Mobile menu: toggle, close on link click, close on Escape
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    menuBtn.addEventListener('click', () => setMobileMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    document.querySelectorAll('.nav-link, .nav-name').forEach(link => {
+        link.addEventListener('click', () => setMobileMenu(false));
     });
-    window.addEventListener('resize', () => updateIndicator(current));
-    setActive();
-}
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+            setMobileMenu(false);
+            menuBtn.focus();
+        }
+    });
 
-initActiveNav();
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    backToTopBtn.addEventListener('click', () => {
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    });
 
+    initContactForm();
 
-// Dynamic Greeting
-function updateGreeting() {
-    const hour = new Date().getHours();
-    const greetingEl = document.getElementById('greeting');
-    if (greetingEl) {
-        if (hour < 12) greetingEl.textContent = 'Good Morning,';
-        else if (hour < 18) greetingEl.textContent = 'Good Afternoon,';
-        else greetingEl.textContent = 'Good Evening,';
+    // Scroll-driven UI (active nav + back-to-top), batched per frame
+    const updateNav = initActiveNav();
+    let ticking = false;
+    function onScroll() {
+        updateNav();
+        backToTopBtn.classList.toggle('visible', window.scrollY > 600);
+        ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onScroll);
+        }
+    });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+});
+
+// Local time in Prague (footer)
+function updateTime() {
+    const timeEl = document.getElementById('localTime');
+    if (timeEl) {
+        timeEl.textContent = new Date().toLocaleTimeString('en-GB', {
+            hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Prague'
+        });
     }
 }
-updateGreeting();
-
-// Console Easter Egg
-console.log(
-    "%c Alessandro G. Codecà %c \nStudent & Business Professional",
-    "font-family: 'Outfit'; font-size: 24px; font-weight: bold; color: #3B82F6;",
-    "font-family: 'Inter'; font-size: 14px; color: #64748B;"
-);
-console.log(
-    "%cFound the code? Let's talk strategy: alessandro.codeca@outlook.com",
-    "background: #0F172A; color: #fff; padding: 10px 20px; border-radius: 5px; font-family: 'Courier New';"
-);
+setInterval(updateTime, 1000);
+updateTime();

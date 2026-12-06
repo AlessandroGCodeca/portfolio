@@ -414,7 +414,16 @@ main {
     color: var(--muted);
 }
 
-/* "Show N more" toggle under long bullet lists (added by script.js) */
+/* Project descriptions are cut after two lines until "Show more" (added by script.js) */
+.is-clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+/* "Show more" toggle under long content (added by script.js) */
 .more-btn {
     display: inline-flex;
     align-items: center;
@@ -428,6 +437,10 @@ main {
     background: none;
     border: 0;
     cursor: pointer;
+}
+
+.more-btn[hidden] {
+    display: none;
 }
 
 .more-btn:hover {
@@ -787,5 +800,12 @@ main {
 
     .entry-points li[hidden] {
         display: list-item !important;
+    }
+
+    .is-clamped {
+        display: block !important;
+        overflow: visible !important;
+        -webkit-line-clamp: unset !important;
+        line-clamp: unset !important;
     }
 }

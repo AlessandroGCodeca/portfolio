@@ -287,10 +287,35 @@ function initContactForm() {
 
 // ================================================================
 // LONG ENTRIES
-// Entries with more than two bullets show the first two and fold the rest
-// behind a "Show N more" toggle. Without JavaScript, and in print, every
-// bullet is visible.
+// Long content is folded behind a "Show more" toggle:
+//  - bullet lists with more than two bullets show the first two
+//  - project descriptions longer than two lines are cut after two lines
+// Without JavaScript, and in print, everything is visible.
 // ================================================================
+function createMoreButton(controlsId, title) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more-btn';
+    btn.setAttribute('aria-controls', controlsId);
+    // Several identical buttons on one page: the accessible name says which entry
+    btn.dataset.title = title;
+    setMoreButton(btn, false);
+    return btn;
+}
+
+function setMoreButton(btn, expanded) {
+    const label = expanded ? 'Show less' : 'Show more';
+    btn.setAttribute('aria-expanded', String(expanded));
+    btn.setAttribute('aria-label', `${label}: ${btn.dataset.title}`);
+    btn.textContent = label;
+}
+
+// After folding an entry from far down the page, bring its title back into view
+function keepEntryInView(el) {
+    const entry = el.closest('.entry');
+    if (entry && entry.getBoundingClientRect().top < 0) entry.scrollIntoView({ block: 'start' });
+}
+
 function initEntryToggles() {
     const VISIBLE = 2;
 
@@ -301,27 +326,52 @@ function initEntryToggles() {
         list.id = list.id || `entry-points-${i}`;
         extra.forEach(li => { li.hidden = true; });
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'more-btn';
-        btn.setAttribute('aria-controls', list.id);
-        const render = (expanded) => {
-            btn.setAttribute('aria-expanded', String(expanded));
-            btn.textContent = expanded ? 'Show less' : `Show ${extra.length} more`;
-        };
-        render(false);
-
+        const title = list.closest('.entry-body').querySelector('.entry-title').textContent;
+        const btn = createMoreButton(list.id, title);
         btn.addEventListener('click', () => {
             const expanded = btn.getAttribute('aria-expanded') !== 'true';
             extra.forEach(li => { li.hidden = !expanded; });
-            render(expanded);
-            // Folding a long entry from far down: bring its title back into view
-            const entry = list.closest('.entry');
-            if (!expanded && entry.getBoundingClientRect().top < 0) entry.scrollIntoView({ block: 'start' });
+            setMoreButton(btn, expanded);
+            if (!expanded) keepEntryInView(list);
         });
-
         list.after(btn);
     });
+}
+
+function initProjectToggles() {
+    const toggles = [];
+
+    document.querySelectorAll('#projects .entry-body').forEach((body, i) => {
+        const desc = body.querySelector(':scope > p:not(.entry-tech)');
+        if (!desc) return;
+
+        desc.id = desc.id || `project-desc-${i}`;
+        desc.classList.add('is-clamped');
+
+        const btn = createMoreButton(desc.id, body.querySelector('.entry-title').textContent);
+        let expanded = false;
+
+        btn.addEventListener('click', () => {
+            expanded = !expanded;
+            setMoreButton(btn, expanded);
+            sync();
+            if (!expanded) keepEntryInView(desc);
+        });
+
+        // Offer the toggle only when the text really runs past two lines at this width
+        function sync() {
+            desc.classList.toggle('is-clamped', !expanded);
+            btn.hidden = !expanded && desc.scrollHeight <= desc.clientHeight + 1;
+        }
+
+        desc.after(btn);
+        toggles.push(sync);
+        sync();
+    });
+
+    const syncAll = () => toggles.forEach(sync => sync());
+    window.addEventListener('resize', syncAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncAll);
 }
 
 // ================================================================
@@ -392,6 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initContactForm();
     initEntryToggles();
+    initProjectToggles();
 
     // Scroll-driven UI (active nav + back-to-top), batched per frame
     const updateNav = initActiveNav();

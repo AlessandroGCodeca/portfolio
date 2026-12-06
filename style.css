@@ -414,6 +414,41 @@ main {
     color: var(--muted);
 }
 
+/* "Show N more" toggle under long bullet lists (added by script.js) */
+.more-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 2px;
+    padding: 0;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.more-btn:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.more-btn::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-left: 9px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.more-btn[aria-expanded="true"]::after {
+    transform: translateY(1px) rotate(-135deg);
+}
+
 .entry-link {
     margin-left: 14px;
     white-space: nowrap;
@@ -743,5 +778,14 @@ main {
     .cv-section {
         padding-top: 20px;
         break-inside: avoid-page;
+    }
+
+    /* Print everything, including bullets folded on screen */
+    .more-btn {
+        display: none !important;
+    }
+
+    .entry-points li[hidden] {
+        display: list-item !important;
     }
 }

@@ -286,6 +286,45 @@ function initContactForm() {
 }
 
 // ================================================================
+// LONG ENTRIES
+// Entries with more than two bullets show the first two and fold the rest
+// behind a "Show N more" toggle. Without JavaScript, and in print, every
+// bullet is visible.
+// ================================================================
+function initEntryToggles() {
+    const VISIBLE = 2;
+
+    document.querySelectorAll('.entry-points').forEach((list, i) => {
+        const extra = [...list.children].slice(VISIBLE);
+        if (extra.length === 0) return;
+
+        list.id = list.id || `entry-points-${i}`;
+        extra.forEach(li => { li.hidden = true; });
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'more-btn';
+        btn.setAttribute('aria-controls', list.id);
+        const render = (expanded) => {
+            btn.setAttribute('aria-expanded', String(expanded));
+            btn.textContent = expanded ? 'Show less' : `Show ${extra.length} more`;
+        };
+        render(false);
+
+        btn.addEventListener('click', () => {
+            const expanded = btn.getAttribute('aria-expanded') !== 'true';
+            extra.forEach(li => { li.hidden = !expanded; });
+            render(expanded);
+            // Folding a long entry from far down: bring its title back into view
+            const entry = list.closest('.entry');
+            if (!expanded && entry.getBoundingClientRect().top < 0) entry.scrollIntoView({ block: 'start' });
+        });
+
+        list.after(btn);
+    });
+}
+
+// ================================================================
 // ACTIVE NAVIGATION
 // The active link is the last nav target whose top has passed a line
 // 30% down the viewport; at the very bottom of the page the last wins.
@@ -352,6 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     initContactForm();
+    initEntryToggles();
 
     // Scroll-driven UI (active nav + back-to-top), batched per frame
     const updateNav = initActiveNav();
